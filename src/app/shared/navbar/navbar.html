@@ -1,0 +1,35 @@
+<div class="nav">
+  <div class="left">
+    <span class="brand">VisitorEnterprise</span>
+
+    <a routerLink="/login" *ngIf="!auth.isLoggedIn()">Login</a>
+    <a routerLink="/register" *ngIf="!auth.isLoggedIn()">Register</a>
+
+    <ng-container *ngIf="auth.isLoggedIn()">
+      <!-- Employee -->
+      <ng-container *ngIf="auth.getRole() === 'Employee'">
+        <a routerLink="/employee/create-request">Create Request</a>
+        <a routerLink="/employee/my-requests">My Requests</a>
+      </ng-container>
+
+      <!-- Admin -->
+      <ng-container *ngIf="auth.getRole() === 'Admin'">
+        <a routerLink="/admin/users">Users</a>
+        <a routerLink="/admin/policy">Policy</a>
+        <a routerLink="/admin/reports">Reports + Approvals</a>
+        <a routerLink="/admin/logs">Logs</a>
+      </ng-container>
+
+      <!-- Security -->
+      <ng-container *ngIf="auth.getRole() === 'Security'">
+        <a routerLink="/security/today">Today</a>
+        <a routerLink="/security/overstay">Overstay</a>
+      </ng-container>
+    </ng-container>
+  </div>
+
+  <div class="right" *ngIf="auth.isLoggedIn()">
+    <span class="me">{{ auth.getName() }} ({{ auth.getRole() }})</span>
+    <button class="btn" (click)="auth.logout()">Logout</button>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+.box {
+  max-width: 400px;
+  border: 1px solid #ccc;
+  padding: 16px;
+  border-radius: 6px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+}
+
+button {
+  margin-top: 14px;
+  padding: 6px 12px;
+}
+
+.error {
+  color: red;
+  margin-top: 10px;
+}
